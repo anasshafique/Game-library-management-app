@@ -11,6 +11,9 @@ namespace CET2007
         static void Main(string[] args)
         {
 
+            PlayerManager add = new PlayerManager();
+            add.AddPlayer();
+           
 
 
         }
