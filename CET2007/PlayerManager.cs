@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.IO;
 using System.Diagnostics.Eventing.Reader;
+using System.IO;
+using System.Linq;
 using System.Linq.Expressions;
+using System.Numerics;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
 
 
 namespace CET2007
@@ -32,11 +34,14 @@ namespace CET2007
                     // compare in lowercase )
                     if (sChoice.ToLower() == "yes")
                     {
-                        Console.Write("Enter the name of the player: press 0 to exit");
+                        Console.Write("Enter the name of the player: ");
                         sName = Console.ReadLine();
-                        Console.Write("Enter the ID: press 0 to exit");
+                        Console.Write("Enter the ID: ");
                         iID = Convert.ToInt32(Console.ReadLine());
                         listofplayers.Add(new Player(iID, sName));
+                        Console.Write("Enter any key to continue or press 0 to exit: ");
+                        iExit = Convert.ToInt32(Console.ReadLine());
+
 
 
 
@@ -56,9 +61,18 @@ namespace CET2007
 
             }
 
+            var options = new JsonSerializerOptions { WriteIndented = true };
+            string jsonString = JsonSerializer.Serialize(listofplayers, options);
+            File.WriteAllText("players.json", jsonString);
 
-            foreach (Player item in listofplayers)
-                Console.WriteLine(item.sUsername + " " + item.iPlayerID);
+            string jsonData = File.ReadAllText("players.json");
+            List<Player> listofplayers2 = JsonSerializer.Deserialize<List<Player>>(jsonData);
+            Console.WriteLine("Deserialized List of Objects: ");
+            foreach (Player player in listofplayers2)
+                Console.WriteLine(player.sUsername + " " + player.iPlayerID);
+
+
+
 
 
 

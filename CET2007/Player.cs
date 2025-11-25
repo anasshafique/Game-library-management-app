@@ -23,6 +23,8 @@ namespace CET2007
             get { return iHighScore; }
         }
 
+        // For JSON file because it cannot work with parameterized constructors
+        public Player() { }
         // Constructor
         public Player(int id, string name) : base(id, name) 
         { 
