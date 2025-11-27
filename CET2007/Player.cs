@@ -14,14 +14,16 @@ namespace CET2007
 
 
         public double HoursPlayed
-        {
-            get { return dHoursPlayed; }
-        }
+{
+        get { return dHoursPlayed; }
+}
 
-        public int HighScore
-        {
-            get { return iHighScore; }
-        }
+public int HighScore
+{
+    get { return iHighScore; }
+    
+}
+
 
         // For JSON file because it cannot work with parameterized constructors
         public Player() { }

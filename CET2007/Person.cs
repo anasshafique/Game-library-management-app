@@ -8,18 +8,19 @@ namespace CET2007
 {
     internal class Person
     {
-        public int iPlayerID { get; set; }
-        public string sUsername { get; set; }
+        private int iPlayerID;
+        private string sUsername;
 
-        // Public READ-ONLY properties
         public int PlayerID
         {
             get { return iPlayerID; }
+            private set { iPlayerID = value; }
         }
 
-        public string Username
+        public String UserName
         {
             get { return sUsername; }
+            private set { sUsername = value; }
         }
 
         // For JSON file because it cannot work with parameterized constructors

@@ -14,17 +14,16 @@ namespace CET2007
 {
     internal class PlayerManager
     {
+        List<Player> listofplayers = new List<Player>();
 
-       public void AddPlayer()
+        public void AddPlayer()
         {
             String sChoice;
             String sName;
             int iID;
             int iExit = 1;
 
-            List<Player> listofplayers = new List<Player>();
-
-            while (iExit != 0 )
+            while (iExit != 0)
             {
                 try
                 {
@@ -39,11 +38,9 @@ namespace CET2007
                         Console.Write("Enter the ID: ");
                         iID = Convert.ToInt32(Console.ReadLine());
                         listofplayers.Add(new Player(iID, sName));
+                        
                         Console.Write("Enter any key to continue or press 0 to exit: ");
                         iExit = Convert.ToInt32(Console.ReadLine());
-
-
-
 
                     }
                     else
@@ -56,20 +53,26 @@ namespace CET2007
                     Console.WriteLine("Type alphabets only, no empty spaces.");
                 }
 
-               // listofplayers.Add(new Player(1, "Ali"));
-
-
             }
-
+            
             var options = new JsonSerializerOptions { WriteIndented = true };
             string jsonString = JsonSerializer.Serialize(listofplayers, options);
             File.WriteAllText("players.json", jsonString);
 
+            Logger.GetInstance().Log("player details Saved successfully.");
+
             string jsonData = File.ReadAllText("players.json");
             List<Player> listofplayers2 = JsonSerializer.Deserialize<List<Player>>(jsonData);
             Console.WriteLine("Deserialized List of Objects: ");
-            foreach (Player player in listofplayers2)
-                Console.WriteLine(player.sUsername + " " + player.iPlayerID);
+            foreach (Player player in listofplayers) //why is it not working with listofplayers2
+            {
+                Console.WriteLine("Username: " + player.UserName);
+                Console.WriteLine("ID: " + player.PlayerID);
+                Console.WriteLine("Hours: " + player.HoursPlayed);
+                Console.WriteLine("Score: " + player.HighScore);
+                Console.WriteLine("--------------------------");
+            }
+
 
 
 
