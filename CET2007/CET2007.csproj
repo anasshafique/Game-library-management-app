@@ -74,9 +74,15 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="FileManager.cs" />
+    <Compile Include="Game.cs" />
+    <Compile Include="IReportable.cs" />
+    <Compile Include="ISearchable.cs" />
+    <Compile Include="ISortable.cs" />
     <Compile Include="Logger.cs" />
+    <Compile Include="MenuManager.cs" />
     <Compile Include="Person.cs" />
     <Compile Include="Player.cs" />
+    <Compile Include="PlayerFactory.cs" />
     <Compile Include="PlayerManager.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

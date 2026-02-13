@@ -11,7 +11,7 @@ namespace CET2007
 
         public class Logger
         {
-            private static Logger instance;
+            private static Logger instance; 
             private static string logFile = "logs.txt";
             private Logger() { }
             public static Logger GetInstance()

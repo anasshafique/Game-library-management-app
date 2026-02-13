@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace CET2007
 {
-    internal class Person
+    public abstract class Person
     {
         private int iPlayerID;
         private string sUsername;
@@ -14,13 +14,23 @@ namespace CET2007
         public int PlayerID
         {
             get { return iPlayerID; }
-            private set { iPlayerID = value; }
+            set 
+            { 
+                if (value <= 0)
+                    throw new ArgumentException("Player ID must be positive.");
+                iPlayerID = value; 
+            }
         }
 
         public String UserName
         {
             get { return sUsername; }
-            private set { sUsername = value; }
+            set 
+            { 
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("Username cannot be empty.");
+                sUsername = value; 
+            }
         }
 
         // For JSON file because it cannot work with parameterized constructors
@@ -29,11 +39,19 @@ namespace CET2007
         // Constructor
         public Person(int id, string name) 
         {
+            if (id <= 0)
+                throw new ArgumentException("Player ID must be positive.");
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Username cannot be empty.");
+                
             iPlayerID = id;
             sUsername = name;
-
         }
 
-
+        // Virtual method for polymorphism demonstration
+        public override string ToString()
+        {
+            return $"ID: {iPlayerID}, Username: {sUsername}";
+        }
     }
 }
